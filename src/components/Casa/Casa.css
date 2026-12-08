@@ -1,50 +1,116 @@
-    #bg-img {
-    /* background-image: url("../../assets/Images/home_background.jpeg"); */
-    background-image: url(../../assets/Images/salao-pessoas.png);
-    background-color: #cccccc;
-    height: calc(100vh - 88.81px);
+.casa-page {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: 100%;
+}
+
+#bg-img {
+    display: flex;
+    flex: 1;
+    align-items: stretch;
+    justify-content: center;
+
+    width: 100%;
+
+    background-image: url("../../assets/Images/salao-pessoas.png");
+    background-color: #151515;
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    align-content: center;
-    justify-items: center;
 }
-
-/* .container {
-    padding: 40px 700px 40px 700px;
-    background: rgba(10, 10, 10, 0.808);
-    width: 100%;
-    height: 70%;
-    text-align: center;
-} */
 
 .container-casa {
     display: flex;
     flex-direction: column;
-    background: rgba(10, 10, 10, 0.692);
-    width: 80%;
-    height: 100%;
-    text-align: center;
     align-items: center;
     justify-content: center;
-    padding: 10%;
-    gap: 1.5%;
+
+    width: 80%;
+    padding: 40px 5%;
+    gap: 22px;
+
+    background-color: rgba(10, 10, 10, 0.692);
+    text-align: center;
 }
 
 .container-casa h1 {
-    color: rgb(255, 255, 255);
-    margin-bottom: 20px;
-    font-family: "Italianno", serif;
+    color: #ffffff;
+    font-family: "Italianno", Georgia, serif;
     font-weight: 500;
-    font-size: 3.3rem;
+    font-size: clamp(32px, 2.5vw, 48px);
+    line-height: 1.2;
+    max-width: 1200px;
+    margin: 0 0 10px;
 }
 
 .container-casa p {
-    margin-bottom: 20px;
-    color: rgb(255, 255, 255);
-    font-size: 1.4rem;
-    font-family: "Quicksand", serif;
-    font-optical-sizing: auto;
+    color: #ffffff;
+    font-family: "Quicksand", "Segoe UI", Arial, sans-serif;
     font-weight: 400;
-    font-style: normal;
+    font-size: clamp(15px, 1.05vw, 20px);
+    line-height: 1.7;
+    max-width: 1500px;
+    margin: 0;
+}
+
+/* Notebooks */
+
+@media (max-width: 1366px) {
+
+    .container-casa {
+        width: 85%;
+        padding: 30px 5%;
+        gap: 16px;
+    }
+
+    .container-casa h1 {
+        font-size: 34px;
+    }
+
+    .container-casa p {
+        font-size: 15px;
+        line-height: 1.6;
+    }
+}
+
+/* Tablets */
+
+@media (max-width: 1024px) {
+
+    .container-casa {
+        width: 90%;
+        padding: 40px 5%;
+        gap: 20px;
+    }
+
+    .container-casa h1 {
+        font-size: 32px;
+    }
+}
+
+/* Celulares */
+
+@media (max-width: 600px) {
+
+    .container-casa {
+        width: 100%;
+        padding: 35px 6%;
+        gap: 20px;
+    }
+
+    .container-casa h1 {
+        font-size: 28px;
+        line-height: 1.3;
+    }
+
+    .container-casa p {
+        font-size: 14px;
+        line-height: 1.8;
+        text-align: left;
+    }
+
+    #bg-img {
+        background-position: center;
+    }
 }

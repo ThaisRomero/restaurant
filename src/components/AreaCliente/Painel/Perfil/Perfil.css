@@ -1,0 +1,70 @@
+.enc-profile-page { width: 100%; color: #333; padding: 10px 0 30px; }
+.enc-profile-heading { margin-bottom: 24px; }
+.enc-profile-heading h2 { color: #023110; font-size: 28px; font-weight: 600; margin: 0 0 8px; }
+.enc-profile-heading p { font-size: 14px; color: #777; margin: 0; }
+.enc-profile-banner { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; padding: 24px; margin-bottom: 18px; background: #fff; border: 1px solid #e1e1e1; border-radius: 10px; box-shadow: 0 3px 12px #0000000d; }
+.enc-profile-avatar { width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: #eee; color: #346847; font-size: 28px; flex-shrink: 0; }
+.enc-profile-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.enc-profile-name h3 { color: #023110; font-size: 20px; margin: 0 0 6px; }
+.enc-profile-name p { color: #777; font-size: 13px; margin: 0; }
+.enc-profile-preference { display: flex; align-items: center; gap: 10px; font-size: 14px; color: #444; }
+.enc-profile-preference input { accent-color: #023110; width: 17px; height: 17px; flex-shrink: 0; }
+.enc-profile-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 12px; }
+@media(max-width:480px) { .enc-profile-banner { padding: 18px; } .enc-profile-banner button { width: 100%; } .enc-profile-actions button { flex: 1; } }
+
+/* ==============================
+   AJUSTES COMPLEMENTARES
+============================== */
+
+.enc-profile-page {
+    min-width: 0;
+}
+
+.enc-profile-preference {
+    min-height: 44px;
+    line-height: 1.5;
+}
+
+.enc-profile-preference input {
+    cursor: pointer;
+}
+
+.enc-profile-preference input:disabled {
+    cursor: default;
+}
+
+.enc-profile-preference input:focus-visible {
+    outline: 2px solid #346847;
+    outline-offset: 3px;
+}
+
+.enc-profile-actions button,
+.enc-profile-banner button {
+    min-height: 44px;
+}
+
+@media (max-width: 480px) {
+
+    .enc-profile-heading h2 {
+        font-size: 24px;
+    }
+
+    .enc-profile-name h3 {
+        font-size: 17px;
+    }
+
+    .enc-profile-name p {
+        font-size: 12px;
+    }
+
+    .enc-profile-avatar {
+        width: 52px;
+        height: 52px;
+        font-size: 24px;
+    }
+
+    .enc-profile-actions button {
+        flex: 1 1 100%;
+    }
+
+}

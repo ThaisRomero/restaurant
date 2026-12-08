@@ -1,0 +1,84 @@
+/* ==============================
+   BOTÃO DE FAVORITOS
+============================== */
+
+button.encanto-favorite-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    flex-shrink: 0;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    color: #555;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 2px 8px #0002;
+    touch-action: manipulation;
+    transition: color 0.2s ease,
+                border-color 0.2s ease;
+}
+
+/* ==============================
+   ESTADO SELECIONADO
+============================== */
+
+button.encanto-favorite-button:hover,
+button.encanto-favorite-button.is-favorite {
+    color: #bc2525;
+    border-color: #e9bbbb;
+}
+
+button.encanto-favorite-button:focus-visible {
+    outline: 2px solid #346847;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   POSICIONAMENTO — DELIVERY
+============================== */
+
+.page-itens .item-img {
+    position: relative;
+}
+
+.page-itens .item-img > .encanto-favorite-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+}
+
+/* ==============================
+   POSICIONAMENTO — CARDÁPIO
+============================== */
+
+.cardapio-content .menu-dish-image {
+    position: relative;
+    flex-shrink: 0;
+    width: 120px;
+    height: 145px;
+}
+
+.cardapio-content .menu-dish-image > .encanto-favorite-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    z-index: 1;
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    button.encanto-favorite-button {
+        transition: none;
+    }
+
+}

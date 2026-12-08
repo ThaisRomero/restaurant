@@ -36,7 +36,7 @@ const OsChefs = () => {
           <br />
           <p>
             Wagner nunca perdeu a essência de sua cozinha acolhedora e
-            apaixonada. Ele continuava a colhendo as ervas do jardim da avó e
+            apaixonada. Ele continuava colhendo as ervas do jardim da avó e
             criando pratos que emocionavam. O restaurante se tornou um lugar
             onde a gastronomia e o afeto se encontravam, e Wagner, o chef que
             entendia que cozinhar era, antes de tudo, uma forma de amar.
@@ -44,7 +44,7 @@ const OsChefs = () => {
         </div>
       ),
       img: Chef1,
-      alt: "fotoChefe1",
+      alt: "Chef Wagner",
     },
 
     {
@@ -56,7 +56,7 @@ const OsChefs = () => {
             humilde, ele cresceu em um bairro onde a comida era simples e a
             vida, difícil. Sua mãe, uma cozinheira apaixonada, sempre dizia que
             a culinária era uma arte que podia transformar qualquer momento em
-            algo especial. Samuel, aos poucos, foi se apaixonando por esse
+            algo especial. Guilherme, aos poucos, foi se apaixonando por esse
             mundo, observando sua mãe enquanto ela preparava pratos rústicos e
             cheios de sabor.
           </p>
@@ -82,40 +82,42 @@ const OsChefs = () => {
         </div>
       ),
       img: Chef2,
-      alt: "fotoChefe2",
+      alt: "Chef Guilherme",
     },
   ];
 
   return (
-    <div className="content">
+    <div className="chefs-page">
       <div className="chefs-content">
         <h1>Os Chefs</h1>
-        {itens.map((item, index) => {
-          return (
-            <div
-              key={index}
-              className={index % 2 === 0 ? "chef-left" : "chef-right"}>
-              {index % 2 === 0 && (
-                <img
-                  src={item.img}
-                  alt={item.alt}
-                  className="margin-right-img"
-                />
-              )}
-              <div>
-                <h2>{item.name}</h2>
-                {item.description}
+        <div className="chefs">
+          {itens.map((item, index) => {
+            return (
+              <div
+                key={item.name}
+                className={index % 2 === 0 ? "chef-left" : "chef-right"}>
+                {index % 2 === 0 && (
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="margin-right-img"
+                  />
+                )}
+                <div>
+                  <h2>{item.name}</h2>
+                  {item.description}
+                </div>
+                {!(index % 2 === 0) && (
+                  <img
+                    src={item.img}
+                    alt={item.alt}
+                    className="margin-left-img"
+                  />
+                )}
               </div>
-              {!(index % 2 === 0) && (
-                <img
-                  src={item.img}
-                  alt={item.alt}
-                  className="margin-left-img"
-                />
-              )}
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
     </div>
   );

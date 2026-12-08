@@ -1,153 +1,98 @@
+
 import React from "react";
 import "./Cardapio.css";
 import itens from "../../mocks/Products.js";
+import FavoriteButton from "../FavoriteButton/FavoriteButton";
+import { formatProductPrice } from "../../utils/demoFavorites";
 
-const Cardapio = () => {
+const categories = [
+  ["carnes", "Carnes"],
+  ["DoMar", "Do Mar"],
+  ["vegetariano", "Vegetariano"],
+  ["sobremesas", "Sobremesas"],
+  ["SemAlcool", "Sem álcool"],
+  ["Drinks", "Drinks"],
+];
+
+export default function Cardapio() {
   return (
-    <div>
+    <div className="cardapio-page">
       <div className="cardapio-content">
         <div className="containerFood">
-          <h1>Cardápio</h1>
 
-          <div className="foodCategory">
-            <h2>Carnes</h2>
-          </div>
-          <div className="space"></div>
-          {itens
-            .filter((food) => food.category === "carnes")
-            .map((item, index) => {
-              return (
-                <div
-                  key={index}
-                  className={index % 2 === 0 ? "align-left" : "align-right"}>
-                  {index % 2 === 0 && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-right-img"
-                    />
-                  )}
-                  <div>
-                    <h3>{item.name}</h3>
-                    <br />
-                    <p>{item.description}</p>
-                  </div>
-                  {!(index % 2 === 0) && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-left-img"
-                    />
-                  )}
-                </div>
-              );
-            })}
+          <div className="cardapio-header">
+            <span>Encanto Gastronomia</span>
 
-          <div className="foodCategory">
-            <h2>Do Mar</h2>
-          </div>
-          <div className="space"></div>
-          {itens
-            .filter((food) => food.category === "doMar")
-            .map((item, index) => {
-              return (
-                <div
-                  key={index}
-                  className={index % 2 === 0 ? "align-left" : "align-right"}>
-                  {index % 2 === 0 && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-right-img"
-                    />
-                  )}
-                  <div>
-                    <h3>{item.name}</h3>
-                    <br />
-                    <p>{item.description}</p>
-                  </div>
-                  {!(index % 2 === 0) && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-left-img"
-                    />
-                  )}
-                </div>
-              );
-            })}
+            <h1>Cardápio</h1>
 
-          <div className="foodCategory">
-            <h2>Vegetariano</h2>
+            <p>
+              Sabores cuidadosamente selecionados para
+              tornar cada momento especial.
+            </p>
           </div>
-          <div className="space"></div>
-          {itens
-            .filter((food) => food.category === "vegetariano")
-            .map((item, index) => {
-              return (
-                <div
-                  key={index}
-                  className={index % 2 === 0 ? "align-left" : "align-right"}>
-                  {index % 2 === 0 && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-right-img"
-                    />
-                  )}
-                  <div>
-                    <h3>{item.name}</h3>
-                    <br />
-                    <p>{item.description}</p>
-                  </div>
-                  {!(index % 2 === 0) && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-left-img"
-                    />
-                  )}
-                </div>
-              );
-            })}
 
-          <div className="foodCategory">
-            <h2>Sobremesas</h2>
-          </div>
-          <div className="space"></div>
-          {itens
-            .filter((food) => food.category === "sobremesas")
-            .map((item, index) => {
-              return (
-                <div
-                  key={index}
-                  className={index % 2 === 0 ? "align-left" : "align-right"}>
-                  {index % 2 === 0 && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-right-img"
-                    />
-                  )}
-                  <div>
-                    <h3>{item.name}</h3>
-                    <br />
-                    <p>{item.description}</p>
-                  </div>
-                  {!(index % 2 === 0) && (
-                    <img
-                      src={item.img}
-                      alt={item.alt}
-                      className="margin-left-img"
-                    />
-                  )}
-                </div>
-              );
-            })}
+          {categories.map(([category, title]) => (
+            <React.Fragment key={category}>
+
+              <div className="foodCategory">
+                <h2>{title}</h2>
+              </div>
+
+              {itens
+                .filter(
+                  (item) =>
+                    item.category.toLowerCase() ===
+                    category.toLowerCase()
+                )
+                .map((item, index) => {
+
+                  const image = (
+                    <div className="menu-dish-image">
+                      <img
+                        src={item.img}
+                        alt={item.name}
+                        loading="lazy"
+                      />
+
+                      <FavoriteButton product={item} />
+                    </div>
+                  );
+
+                  return (
+                    <div
+                      key={item.id}
+                      className={
+                        index % 2 === 0
+                          ? "align-left"
+                          : "align-right"
+                      }
+                    >
+
+                      {index % 2 === 0 && image}
+
+                      <div className="menu-dish-info">
+
+                        <h3>{item.name}</h3>
+
+                        <p>{item.description}</p>
+
+                        <span className="menu-dish-price">
+                          {formatProductPrice(item.price)}
+                        </span>
+
+                      </div>
+
+                      {index % 2 !== 0 && image}
+
+                    </div>
+                  );
+                })}
+
+            </React.Fragment>
+          ))}
+
         </div>
       </div>
     </div>
   );
-};
-
-export default Cardapio;
+}

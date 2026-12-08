@@ -1,0 +1,23 @@
+.App {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+.app-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.app-content > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.App > .encanto-navbar,
+.App > .footerDiv {
+    flex-shrink: 0;
+}

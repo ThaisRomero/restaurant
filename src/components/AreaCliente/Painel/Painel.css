@@ -1,62 +1,449 @@
-.painel-area{
-    height: 100%;
-    width: 100%;
-    padding: 2.5% 9.5%;
-    background-color: rgb(238, 238, 240);
-}
 
-.dashboard-menu{
-    width: 100%;
-    height: 8%;
-    border-radius: 1.5rem;
-    background-color: rgb(43, 43, 43);
-    color: aliceblue;  
-    align-items: center;
-    align-content: center;
-}
+/* ==============================
+   ÁREA DO CLIENTE
+============================== */
 
-.dashboard-menu ul{
-   display: flex;
-   flex-direction: row; 
-   justify-content: space-between;
-   align-items: center;
-    margin-bottom: unset !important;
-    height: 100%;
-    padding: 0px 1.1%;
-}
-
-.dashboard-menu li {
+.painel-wrapper {
     display: flex;
-    width: 20%;
-    height: 70%;
-    list-style-type: none;
-    text-align: center;
-    align-items: center;
-    gap: 1.8%;
-    justify-content: center;
-}
-
-.dashboard-menu li:hover{
-    cursor: pointer;
-}
-
-.dashboard-menu  {
-    text-decoration: none;
-    color: rgb(238, 238, 238);
-    font-size: 20px;    
-}
-
-
-.dash-content{
+    flex-direction: column;
+    flex: 1;
     width: 100%;
-    /* height: 100%; */
-    height: calc(100% - 125px);
-    padding: 2% 0px;
 }
 
-.active{
-    border-radius: 12.5px ;
-    background-color: aliceblue;
-    color: rgb(43, 43, 43);
+.painel-area {
+    flex: 1;
+    width: 100%;
+    padding: 50px 5% 80px;
+    background-color: #f1f1f1;
+    box-sizing: border-box;
+}
+
+.painel-area * {
+    box-sizing: border-box;
+}
+
+.painel-container {
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+/* ==============================
+   CABEÇALHO
+============================== */
+
+.painel-area .painel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 35px;
+    position: static;
+    background: transparent;
+    width: 100%;
+    height: auto;
+    min-height: unset;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+}
+
+.painel-welcome {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.painel-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 76px;
+    height: 76px;
+    flex-shrink: 0;
+    background: linear-gradient(
+        135deg,
+        #023110,
+        #346847
+    );
+    border-radius: 50%;
+    color: #fff;
+    font-size: 32px;
+    box-shadow: 0 5px 15px rgba(2, 49, 16, 0.15);
+}
+
+.painel-welcome-label {
+    display: block;
+    color: #71977b;
+    font-size: 10px;
     font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+}
+
+.painel-area .painel-welcome h1 {
+    color: #023110;
+    font-size: 36px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    line-height: 1.2;
+}
+
+.painel-area .painel-welcome p {
+    color: #777;
+    font-size: 15px;
+    margin: 0;
+    line-height: 1.5;
+}
+
+/* ==============================
+   AÇÕES DO CABEÇALHO
+============================== */
+
+.painel-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.painel-demo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 15px;
+    border: 1px solid #cdded0;
+    background-color: #eaf4ec;
+    border-radius: 6px;
+    color: #346847;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.painel-demo-badge > .anticon {
+    font-size: 17px;
+}
+
+/* ==============================
+   BOTÃO SAIR
+============================== */
+
+.painel-logout-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 40px;
+    padding: 10px 18px;
+    background-color: #fff;
+    border: 1px solid #cdded0;
+    border-radius: 6px;
+    color: #346847;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.painel-logout-button > .anticon {
+    font-size: 16px;
+}
+
+.painel-logout-button:hover {
+    color: #a52a2a;
+    background-color: #fff0f0;
+    border-color: #e5baba;
+}
+
+.painel-logout-button:focus-visible {
+    outline: 2px solid #346847;
+    outline-offset: 3px;
+}
+
+/* ==============================
+   MENU DO PAINEL
+============================== */
+
+.painel-area .dashboard-menu {
+    width: 100%;
+    height: auto;
+    padding: 8px;
+    background-color: #023110;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(2, 49, 16, 0.12);
+}
+
+.painel-area .dashboard-menu ul {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    margin: 0 !important;
+    list-style: none;
+}
+
+.painel-area .dashboard-menu li {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+/* ==============================
+   BOTÕES DAS ABAS
+============================== */
+
+.painel-tab-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 10px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #d5e3d9;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.painel-tab-button > .anticon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.painel-tab-button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.painel-tab-button.painel-tab-active {
+    background-color: #fff;
+    border-color: #fff;
+    color: #023110;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.painel-tab-button:focus-visible {
+    outline: 2px solid #a4c7ac;
+    outline-offset: 2px;
+}
+
+/* ==============================
+   CONTEÚDO DAS ABAS
+============================== */
+
+.painel-area .dash-content {
+    width: 100%;
+    height: auto;
+    min-width: 0;
+    min-height: 350px;
+    padding: 35px 0 0;
+}
+
+/* ==============================
+   RESPONSIVIDADE — NOTEBOOK
+============================== */
+
+@media (max-width: 1100px) {
+
+    .painel-area {
+        padding: 40px 5% 60px;
+    }
+
+    .painel-tab-button {
+        gap: 9px;
+        font-size: 13px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVIDADE — TABLET
+============================== */
+
+@media (max-width: 768px) {
+
+    .painel-area {
+        padding: 30px 4% 50px;
+    }
+
+    .painel-area .painel-header {
+        margin-bottom: 25px;
+        gap: 18px;
+    }
+
+    .painel-welcome {
+        gap: 15px;
+    }
+
+    .painel-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 26px;
+    }
+
+    .painel-area .painel-welcome h1 {
+        font-size: 29px;
+    }
+
+    .painel-area .painel-welcome p {
+        font-size: 13px;
+    }
+
+    .painel-area .dashboard-menu ul {
+        gap: 5px;
+    }
+
+    .painel-tab-button {
+        flex-direction: column;
+        gap: 8px;
+        min-height: 65px;
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+
+    .painel-tab-button > .anticon {
+        font-size: 19px;
+    }
+
+    .painel-area .dash-content {
+        padding-top: 25px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVIDADE — CELULAR
+============================== */
+
+@media (max-width: 480px) {
+
+    .painel-area {
+        padding: 25px 4% 40px;
+    }
+
+    .painel-avatar {
+        width: 50px;
+        height: 50px;
+        font-size: 23px;
+    }
+
+    .painel-area .painel-welcome h1 {
+        font-size: 25px;
+    }
+
+    .painel-welcome-label {
+        font-size: 9px;
+        letter-spacing: 1.5px;
+    }
+
+    .painel-area .painel-welcome p {
+        font-size: 12px;
+    }
+
+    .painel-header-actions {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .painel-demo-badge {
+        padding: 8px 12px;
+        font-size: 10px;
+    }
+
+    .painel-logout-button {
+        min-height: 35px;
+        padding: 8px 14px;
+        font-size: 12px;
+    }
+
+    .painel-area .dashboard-menu {
+        padding: 5px;
+    }
+
+    .painel-area .dashboard-menu ul {
+        gap: 3px;
+    }
+
+    .painel-tab-button {
+        min-height: 58px;
+        padding: 9px 3px;
+        font-size: 9px;
+        gap: 7px;
+    }
+
+    .painel-tab-button > .anticon {
+        font-size: 17px;
+    }
+
+    .painel-area .dash-content {
+        padding-top: 25px;
+    }
+
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .painel-tab-button,
+    .painel-logout-button {
+        transition: none;
+    }
+
+}
+
+/* ==============================
+   AJUSTES COMPLEMENTARES
+============================== */
+
+.painel-welcome {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.painel-welcome > div:last-child {
+    min-width: 0;
+}
+
+.painel-area .painel-welcome p {
+    overflow-wrap: anywhere;
+}
+
+.painel-container {
+    min-width: 0;
+}
+
+@media (max-width: 360px) {
+
+    .painel-tab-button {
+        font-size: 8px;
+        gap: 5px;
+        padding: 8px 2px;
+    }
+
+    .painel-demo-badge {
+        font-size: 9px;
+        padding: 8px 10px;
+    }
+
+    .painel-logout-button {
+        padding: 8px 12px;
+    }
 }

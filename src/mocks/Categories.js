@@ -8,39 +8,51 @@ import Cat6 from "../assets/Images/delivery/catAlcool.jpg";
 const categories = [
   {
     category: "Carnes",
+    label: "Carnes",
     title: "Carnes",
     img: Cat1,
-    catDescription: "Sabores irresistíveis para os amantes de carne.",
+    catDescription:
+      "Sabores irresistíveis para os amantes de carne.",
   },
   {
     category: "DoMar",
+    label: "Do Mar",
     title: "Do Mar",
     img: Cat2,
-    catDescription: "Sabor e delicadeza em cada item",
+    catDescription:
+      "Frescor, sabor e delicadeza em cada prato.",
   },
   {
     category: "Vegetariano",
+    label: "Vegetariano",
     title: "Vegetariano",
     img: Cat3,
-    catDescription: "Sabor e delicadeza em cada item",
+    catDescription:
+      "Combinações especiais que valorizam os ingredientes naturais.",
   },
   {
     category: "Sobremesas",
+    label: "Sobremesas",
     title: "Sobremesas",
     img: Cat4,
-    catDescription: "Doce na medida certa!",
+    catDescription:
+      "O toque de doçura perfeito para finalizar sua experiência.",
   },
   {
     category: "SemAlcool",
-    title: "Bebidas e Drinks Sem Alcool",
+    label: "Sem álcool",
+    title: "Bebidas sem álcool",
     img: Cat5,
-    catDescription: "Melhores drinks a seus gosto",
+    catDescription:
+      "Bebidas refrescantes para acompanhar todos os momentos.",
   },
   {
     category: "Drinks",
-    title: "Drinks Alcoolicos",
+    label: "Drinks",
+    title: "Drinks e coquetéis",
     img: Cat6,
-    catDescription: "Hora do happy hour!",
+    catDescription:
+      "Combinações especiais para celebrar bons momentos.",
   },
 ];
 

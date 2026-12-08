@@ -1,0 +1,79 @@
+.encanto-favorites{color:#333;width:100%}.encanto-favorites h2{color:#023110;font-size:28px;margin:0 0 8px}.encanto-favorites>p{color:#666}.favorites-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0;flex-wrap:wrap}.favorites-toolbar button,.favorites-empty button,.favorites-info button{border:1px solid #023110;border-radius:7px;background:#023110;color:white;padding:12px 16px;cursor:pointer;font-size:14px}.favorites-toolbar button{background:white;color:#023110}.favorites-notice:empty{display:none}.favorites-notice{padding:12px;margin-bottom:15px;background:#fff;border:1px solid #cdded0;color:#346847;border-radius:7px}.favorites-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}.favorites-card{background:white;border:1px solid #ddd;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 4px 14px #0001}.favorites-image{position:relative;height:200px}.favorites-image img{width:100%;height:100%;object-fit:cover}.favorites-image .encanto-favorite-button{position:absolute;right:12px;top:12px}.favorites-info{padding:20px;display:flex;flex-direction:column;flex:1;gap:12px}.favorites-info h3{font-size:18px;color:#023110;margin:0}.favorites-info p{font-size:14px;color:#666;line-height:1.6;flex:1;margin:0}.favorites-info strong{font-size:22px;color:#023110}.favorites-empty{text-align:center;background:white;padding:45px 20px;border:1px solid #ddd;border-radius:12px}.favorites-empty>.anticon{font-size:40px;color:#999;margin-bottom:15px}.favorites-empty h3{font-size:20px;color:#333}.favorites-empty p{color:#666}.favorites-info button:hover,.favorites-empty button:hover{background:#346847}.encanto-favorites button:focus-visible{outline:2px solid #346847;outline-offset:3px}
+/* Ajuste de espaçamento — favoritos vazios */
+
+.favorites-empty h3 {
+    margin: 0 0 10px;
+}
+
+.favorites-empty p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.favorites-empty button {
+    margin-top: 22px;
+}
+/* ==============================
+   AJUSTES COMPLEMENTARES
+============================== */
+
+.encanto-favorites {
+    min-width: 0;
+}
+
+.favorites-card,
+.favorites-info {
+    min-width: 0;
+}
+
+.favorites-info h3,
+.favorites-info p,
+.favorites-info strong {
+    overflow-wrap: anywhere;
+}
+
+/* Mensagem de erro */
+
+.favorites-notice.is-error {
+    background-color: #fff0f0;
+    border-color: #e2baba;
+    color: #a32929;
+}
+
+/* Área de interação dos botões */
+
+.favorites-toolbar button,
+.favorites-empty button,
+.favorites-info button {
+    min-height: 44px;
+}
+
+/* Responsividade */
+
+@media (max-width: 480px) {
+
+    .encanto-favorites h2 {
+        font-size: 24px;
+    }
+
+    .favorites-grid {
+        gap: 15px;
+    }
+
+    .favorites-info {
+        padding: 16px;
+    }
+
+    .favorites-info h3 {
+        font-size: 17px;
+    }
+
+    .favorites-info strong {
+        font-size: 20px;
+    }
+
+    .favorites-empty {
+        padding: 35px 15px;
+    }
+
+}

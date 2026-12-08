@@ -1,133 +1,453 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
 
-header {
-    padding: 0% 2%;
-    box-shadow: rgba(249, 250, 250, 0.2) 0px 5px 17px 0px;
+/* ==============================
+   NAVBAR - ENCANTO GASTRONOMIA
+============================== */
+
+.encanto-navbar {
+    --navbar-background: #001604;
+    --navbar-text: #cdcdce;
+    --navbar-active: #ffffff;
+    --navbar-accent: #a5bea8;
+
     position: relative;
-    background-color: rgb(0, 22, 4);
-    height: 90px;
-    align-content: center;
-}
-
-#vetor {
-    height: 2.8rem;
-}
-
-.box-nav {
-    align-content: center;
+    z-index: 1000;
     width: 100%;
+    min-height: 90px;
+    height: auto;
+    padding: 0;
+    background-color: var(--navbar-background);
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
 }
 
-.box-nav li {
-    width: auto;
-    font-size: 19px;
-    text-align: center;
-}
-
-.box-nav ul {
-    margin-bottom: unset !important;
-     justify-content: center;
-}
-
-#menu {
+.encanto-navbar-container {
     display: flex;
-    flex-direction: row;
-    list-style: none;
-    width: 100%;
-    padding-left: unset;
-    justify-content: space-between;
-}
-
-
-#menu-itens {
-    display: flex;
-    justify-content: space-between;
-}
-
-#menu-itens p {
-    margin-left: 5%;
-    display: flex;
-    text-align: center;
-}
-
-#branch {
-    display: flex;
-    vertical-align: baseline;
     align-items: center;
-    justify-content: -between;
-    width: 40%;
-   
+    justify-content: space-between;
+    gap: 35px;
+    width: 100%;
+    min-height: 90px;
+    padding: 0 2%;
+    margin: 0 auto;
 }
 
-#branch p {
+/* ==============================
+   MARCA DO RESTAURANTE
+============================== */
+
+.encanto-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: #f1f1f1;
+}
+
+.encanto-navbar-brand:hover {
+    color: #ffffff;
+}
+
+.encanto-navbar-logo {
+    display: block;
+    width: auto;
+    height: 44px;
+    object-fit: contain;
+}
+
+.encanto-navbar-brand span {
     font-family: "Beau Rivage", serif;
     font-weight: 400;
     font-style: normal;
     font-size: 36px;
-    color: #f1f1f1;
-    margin-bottom: unset !important;
+    line-height: 1.2;
+    white-space: nowrap;
 }
 
+/* ==============================
+   MENU DESKTOP
+============================== */
 
-.link-navigate{
-    color: #cdcdce;
-    text-decoration: none;
-}
-
-.link-navigate:hover {
-    color: white;
-    transition-duration: 0.9s;
-    text-shadow: 2px -2px 10px #fff;
-}
-
-/* campos carrinho */
-
-
-.anticon-shopping-cart{
-    color: #b0b0b3;
-    font-size: 30px !important ;
-    align-self: last baseline;
-    height: 40px !important ;
-}
-
-.anticon-shopping-cart:hover{
-    color: #fff;
-}
-
-.ant-badge{
-    align-self: last baseline !important;
-}
-
-.ant-badge-count{
-    min-width: 16px !important;
-    height: 16px !important;
-    box-shadow: none !important;
-    font-size: 10px !important;
-    line-height: none !important;
-    align-items: center !important;
-}
-
-.logon-cart{
-    align-content: center;
-    width: 5%;;
-}
-
-.nav-itens{
+.encanto-navbar-menu {
     display: flex;
-    flex-direction: row;
-    width: 90%;
     align-items: center;
-    align-content: center;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 0;
 }
 
-.menu-right{
+.encanto-navbar-menu ul {
     display: flex;
-    flex-direction: row;
-    width: 60%;
-    justify-content: space-between;
-    margin-left: 5%;
+    align-items: center;
+    justify-content: flex-end;
+    gap: clamp(18px, 3vw, 65px);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.encanto-navbar-menu li {
+    width: auto;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+}
+
+.encanto-navbar-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 0;
+    color: var(--navbar-text);
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color 0.25s ease;
+}
+
+/* Linha indicadora da página ativa */
+
+.encanto-navbar-link::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: var(--navbar-accent);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.25s ease;
+}
+
+.encanto-navbar-link:hover,
+.encanto-navbar-link.is-active {
+    color: var(--navbar-active);
+}
+
+.encanto-navbar-link:hover::after,
+.encanto-navbar-link.is-active::after {
+    width: 100%;
+}
+
+/* ==============================
+   AÇÕES DA NAVBAR
+============================== */
+
+.encanto-navbar-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-shrink: 0;
+}
+
+/* ==============================
+   CARRINHO
+============================== */
+
+.encanto-navbar-cart {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 6px;
+    color: #b0b0b3;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: color 0.2s ease;
+}
+
+.encanto-navbar-cart:hover {
+    color: #ffffff;
+}
+
+.encanto-navbar-cart .anticon-shopping-cart {
+    color: inherit;
+    font-size: 30px;
+}
+
+.encanto-navbar-cart .ant-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+
+.encanto-navbar-cart .ant-badge-count {
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    font-size: 10px;
+    line-height: 18px;
+    box-shadow: none;
+}
+
+/* ==============================
+   BOTÃO DO MENU MOBILE
+============================== */
+
+.encanto-navbar-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: transparent;
+    color: #ffffff;
+    font-size: 22px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.encanto-navbar-toggle:hover {
+    background-color: rgba(255, 255, 255, 0.10);
+}
+
+/* ==============================
+   ACESSIBILIDADE
+============================== */
+
+.encanto-navbar a:focus-visible,
+.encanto-navbar button:focus-visible {
+    outline: 2px solid var(--navbar-accent);
+    outline-offset: 5px;
+    border-radius: 4px;
+}
+
+/* ==============================
+   RESPONSIVIDADE - NOTEBOOK
+============================== */
+
+@media (max-width: 1450px) {
+
+    .encanto-navbar-container {
+        gap: 25px;
+    }
+
+    .encanto-navbar-brand {
+        gap: 15px;
+    }
+
+    .encanto-navbar-brand span {
+        font-size: 32px;
+    }
+
+    .encanto-navbar-menu ul {
+        gap: clamp(15px, 2vw, 35px);
+    }
+
+    .encanto-navbar-link {
+        font-size: 15px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVIDADE - TABLET
+============================== */
+
+@media (max-width: 1100px) {
+
+    .encanto-navbar {
+        min-height: 76px;
+    }
+
+    .encanto-navbar-container {
+        min-height: 76px;
+        padding: 0 4%;
+        gap: 15px;
+    }
+
+    .encanto-navbar-toggle {
+        display: inline-flex;
+    }
+
+    .encanto-navbar-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: calc(100vh - 76px);
+        overflow-y: auto;
+        padding: 12px 4% 22px;
+        background-color: var(--navbar-background);
+        border-top: 1px solid rgba(255, 255, 255, 0.10);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    .encanto-navbar-menu.is-open {
+        display: block;
+        animation: encanto-menu-enter 0.2s ease;
+    }
+
+    .encanto-navbar-menu ul {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .encanto-navbar-menu li {
+        width: 100%;
+    }
+
+    .encanto-navbar-link {
+        display: flex;
+        justify-content: flex-start;
+        width: 100%;
+        padding: 14px 18px;
+        font-size: 15px;
+        border-radius: 6px;
+        border-left: 3px solid transparent;
+    }
+
+    .encanto-navbar-link::after {
+        display: none;
+    }
+
+    .encanto-navbar-link:hover {
+        background-color: rgba(255, 255, 255, 0.06);
+    }
+
+    .encanto-navbar-link.is-active {
+        background-color: rgba(255, 255, 255, 0.09);
+        border-left-color: var(--navbar-accent);
+    }
+
+    .encanto-navbar-actions {
+        gap: 14px;
+    }
+
+}
+
+/* ==============================
+   RESPONSIVIDADE - CELULAR
+============================== */
+
+@media (max-width: 600px) {
+
+    .encanto-navbar {
+        min-height: 68px;
+    }
+
+    .encanto-navbar-container {
+        min-height: 68px;
+        gap: 8px;
+        padding: 0 4%;
+    }
+
+    .encanto-navbar-brand {
+        gap: 10px;
+    }
+
+    .encanto-navbar-logo {
+        height: 34px;
+    }
+
+    .encanto-navbar-brand span {
+        font-size: 27px;
+    }
+
+    .encanto-navbar-actions {
+        gap: 8px;
+    }
+
+    .encanto-navbar-cart {
+        min-width: 36px;
+    }
+
+    .encanto-navbar-cart .anticon-shopping-cart {
+        font-size: 26px;
+    }
+
+    .encanto-navbar-toggle {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .encanto-navbar-menu {
+        max-height: calc(100vh - 68px);
+    }
+
+}
+
+/* ==============================
+   CELULARES MENORES
+============================== */
+
+@media (max-width: 390px) {
+
+    .encanto-navbar-brand {
+        gap: 6px;
+        min-width: 0;
+        flex-shrink: 1;
+    }
+
+    .encanto-navbar-brand span {
+        font-size: 23px;
+        white-space: normal;
+    }
+
+    .encanto-navbar-logo {
+        height: 29px;
+        flex-shrink: 0;
+    }
+
+    .encanto-navbar-actions {
+        gap: 4px;
+    }
+
+    .encanto-navbar-toggle {
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+    }
+
+    .encanto-navbar-cart .anticon-shopping-cart {
+        font-size: 23px;
+    }
+
+}
+
+/* ==============================
+   ANIMAÇÕES
+============================== */
+
+@keyframes encanto-menu-enter {
+
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* ==============================
+   ACESSIBILIDADE - MOVIMENTO
+============================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .encanto-navbar *,
+    .encanto-navbar *::after {
+        transition: none;
+        animation: none;
+    }
+
 }

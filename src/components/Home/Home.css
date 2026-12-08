@@ -1,53 +1,192 @@
-.content {  
-    height: calc(100vh - 160px);
+/* Mantido para as demais páginas do projeto */
+.content {
+    min-height: calc(100vh - 160px);
 }
+
+/* Página inicial */
 
 #page-home {
-    /* background-image: url("../../assets/Images/home_background.jpeg"); */
-    background-image: url(../../assets/Images/fachada-noite2.2.png);
-    background-color: #cccccc;
-    height: calc(100vh - 88.81px);
-    background-position: bottom;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+
+    width: 100%;
+    flex: 1;
+
+    background-image:
+        linear-gradient(
+            to bottom,
+            transparent 35%,
+            rgba(0, 0, 0, 0.15) 50%,
+            rgba(0, 0, 0, 0.85) 100%
+        ),
+        url("../../assets/Images/fachada-noite2.2.png");
+
+    background-color: #151515;
+    background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
-    align-content: center;
-    justify-items:right;
 }
 
-/* .container {
-    padding: 40px 700px 40px 700px;
-    background: rgba(10, 10, 10, 0.808);
-    width: 100%;
-    height: 70%;
-    text-align: center;
-} */
+/* Conteúdo de apresentação */
 
 .container-home {
     display: flex;
     flex-direction: column;
-    background: rgba(10, 10, 10, 0.233);
-    width: 800px;
-    height: 100%;
-    text-align: right;
     align-items: center;
     justify-content: center;
-    padding: 40px;
+
+    width: 100%;
+    padding: 35px 5% 50px;
+
+    text-align: center;
+    color: #ffffff;
+}
+
+.home-subtitle {
+    margin-bottom: 15px;
+    color: #e0d4c2;
+    font-family: "Quicksand", "Segoe UI", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 .container-home h1 {
-    color: rgb(255, 255, 255);
-    margin-bottom: 20px;
-    font-family: "Italianno", serif;
-    font-weight: 500;
-    font-size: 50px;
+    margin: 0 0 15px;
+
+    color: #ffffff;
+    font-family: "Beau Rivage", Georgia, serif;
+    font-size: clamp(32px, 4vw, 65px);
+    font-weight: 400;
+    line-height: 1.2;
 }
 
 .container-home p {
-    margin-bottom: 20px;
-    color: rgb(255, 255, 255);
-    font-size: 22px;
-    font-family: "Quicksand", serif;
-    font-optical-sizing: auto;
-    font-weight: 400;
-    font-style: normal;
+    margin: 0 0 25px;
+
+    color: #eeeeee;
+    font-family: "Quicksand", "Segoe UI", sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+/* Botões */
+
+.home-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.home-btn-primary,
+.home-btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+    padding: 12px 25px;
+
+    border-radius: 6px;
+
+    color: #ffffff;
+    font-family: "Quicksand", "Segoe UI", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+
+    transition: background-color 0.25s ease;
+}
+
+.home-btn-primary {
+    background-color: #023110;
+    border: 1px solid #346847;
+}
+
+.home-btn-primary:hover {
+    background-color: #346847;
+    color: #ffffff;
+}
+
+.home-btn-secondary {
+    background-color: rgba(0, 0, 0, 0.2);
+    border: 1px solid #cccccc;
+}
+
+.home-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.home-actions a:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 4px;
+}
+
+/* Responsividade */
+
+@media (max-width: 768px) {
+
+    #page-home {
+        background-position: center bottom;
+    }
+
+    .container-home {
+        padding: 30px 5% 35px;
+    }
+
+    .container-home h1 {
+        font-size: 36px;
+    }
+
+    .container-home p {
+        font-size: 14px;
+        max-width: 350px;
+    }
+
+    .home-subtitle {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .home-actions {
+        gap: 10px;
+    }
+
+    .home-btn-primary,
+    .home-btn-secondary {
+        font-size: 12px;
+        padding: 10px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .container-home {
+        padding: 25px 6%;
+    }
+
+    .container-home h1 {
+        font-size: 32px;
+    }
+
+    .container-home p {
+        margin-bottom: 20px;
+        font-size: 13px;
+    }
+
+    .home-actions {
+        flex-direction: column;
+        width: 100%;
+        max-width: 270px;
+    }
+
+    .home-btn-primary,
+    .home-btn-secondary {
+        width: 100%;
+        min-height: 42px;
+    }
 }
