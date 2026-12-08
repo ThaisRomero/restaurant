@@ -1,74 +1,260 @@
-<<<<<<< HEAD
-# Getting Started with Create React App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+# 🍽️ Encanto Gastronomia
 
-## Available Scripts
+Aplicação web de um restaurante fictício, desenvolvida
+com React, que simula uma experiência completa de
+navegação, delivery e gerenciamento da área do cliente.
 
-In the project directory, you can run:
+O projeto foi desenvolvido para fins de aprendizado e
+portfólio profissional, com foco na construção de
+interfaces responsivas, componentização, gerenciamento
+de estados e implementação de regras de negócio no front-end.
 
-### `npm start`
+## 🌐 Demonstração online
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Em breve, disponível na Vercel.
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 📋 Funcionalidades
 
-### `npm test`
+### Site institucional
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- Página inicial.
+- Apresentação do restaurante.
+- Apresentação dos chefs.
+- Cardápio organizado por categorias.
+- Layout responsivo.
+- Navegação entre páginas.
 
-### `npm run build`
+### Delivery
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Catálogo de produtos por categoria.
+- Carrinho de compras funcional.
+- Controle de quantidade dos produtos.
+- Cálculo automático de valores.
+- Remoção de produtos.
+- Persistência do carrinho no localStorage.
+- Atualização dinâmica do contador de itens.
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Checkout e pagamento
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Entrega em domicílio ou retirada no restaurante.
+- Preenchimento e validação de dados.
+- Cálculo da taxa de entrega.
+- Aproveitamento do endereço cadastrado no perfil.
+- Simulação de pagamentos via Pix, cartão de crédito,
+  cartão de débito e dinheiro.
+- Simulação de pagamentos aprovados e recusados.
+- Confirmação do pedido.
+- Acompanhamento dinâmico das etapas do pedido.
 
-### `npm run eject`
+### Área do cliente
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Login demonstrativo.
+- Cadastro com validação de formulário.
+- Controle de sessão simulada.
+- Dashboard com indicadores dinâmicos.
+- Histórico de pedidos.
+- Filtros de pedidos.
+- Funcionalidade de repetir pedidos.
+- Gerenciamento de pratos favoritos.
+- Cadastro, edição e cancelamento de reservas.
+- Controle simulado de disponibilidade de reservas.
+- Visualização e edição do perfil.
+- Logout.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## 📸 Interface da aplicação
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+### Página inicial
 
-## Learn More
+![Página inicial](docs/screenshots/home.png)
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+### Cardápio
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+![Cardápio](docs/screenshots/cardapio.png)
 
-### Code Splitting
+### Delivery
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+![Delivery](docs/screenshots/delivery.png)
 
-### Analyzing the Bundle Size
+### Carrinho de compras
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+![Carrinho](docs/screenshots/carrinho.png)
 
-### Making a Progressive Web App
+### Checkout
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+![Checkout](docs/screenshots/checkout.png)
 
-### Advanced Configuration
+### Confirmação de pagamento
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+![Pagamento](docs/screenshots/pagamento.png)
 
-### Deployment
+### Acompanhamento do pedido
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+![Acompanhamento](docs/screenshots/acompanhamento.png)
 
-### `npm run build` fails to minify
+### Dashboard do cliente
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
-=======
-# restaurant_project
->>>>>>> 849b6ee2d772f74cfed6191b2541400db8214db5
+![Dashboard](docs/screenshots/dashboard.png)
+
+### Gerenciamento de reservas
+
+![Reservas](docs/screenshots/reservas.png)
+
+### Responsividade mobile
+
+<img src="docs/screenshots/mobile.png" width="300" alt="Versão mobile da aplicação">
+
+
+## 🚀 Tecnologias utilizadas
+
+- React
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- React Router DOM
+- Ant Design
+- Ant Design Icons
+- Node.js
+- npm
+- Git
+- GitHub
+
+## 🧠 Conceitos aplicados
+
+Durante o desenvolvimento do projeto, foram aplicados
+conceitos como:
+
+- Componentização e reutilização de código.
+- React Hooks.
+- Gerenciamento de estados.
+- Comunicação entre componentes por props.
+- Renderização condicional.
+- Manipulação de eventos.
+- Navegação e gerenciamento de rotas.
+- Validação de formulários.
+- Manipulação de arrays e objetos.
+- Persistência de dados com localStorage e sessionStorage.
+- Separação de responsabilidades.
+- Centralização de funções reutilizáveis.
+- Tratamento de erros.
+- Responsividade.
+- Acessibilidade.
+- Controle de versionamento com Git.
+
+## 📁 Estrutura do projeto
+
+```text
+restaurante/
+├── public/
+├── src/
+│   ├── assets/
+│   ├── components/
+│   │   ├── AreaCliente/
+│   │   ├── Cardapio/
+│   │   ├── Casa/
+│   │   ├── Delivery/
+│   │   ├── FavoriteButton/
+│   │   ├── Footer/
+│   │   ├── Home/
+│   │   ├── NavBar/
+│   │   └── OsChefs/
+│   ├── mocks/
+│   ├── utils/
+│   ├── App.jsx
+│   ├── App.css
+│   ├── index.js
+│   └── index.css
+├── package.json
+├── package-lock.json
+└── README.md
+```
+
+## ⚙️ Instalação e execução
+
+### Pré-requisitos
+
+- Node.js
+- npm
+- Git
+
+### Instalar as dependências
+
+```bash
+npm install
+```
+
+### Executar em ambiente de desenvolvimento
+
+```bash
+npm start
+```
+
+A aplicação estará disponível, por padrão, em:
+
+http://localhost:3000
+
+### Executar a análise de código
+
+```bash
+npx eslint src --ext .js,.jsx
+```
+
+### Gerar a build de produção
+
+```bash
+npm run build
+```
+
+## 🔐 Acesso demonstrativo
+
+Para explorar a área do cliente, utilize:
+
+| Campo | Credencial |
+| --- | --- |
+| Usuário | demo |
+| Senha | encanto123 |
+
+Também é possível acessar diretamente pelo botão de
+demonstração disponível na tela de login.
+
+## ⚠️ Sobre o ambiente demonstrativo
+
+O Encanto Gastronomia é um projeto fictício desenvolvido
+exclusivamente para fins educacionais e de portfólio.
+
+A aplicação não possui integração com serviços reais
+de pagamento, autenticação ou entrega.
+
+Os dados são armazenados localmente no navegador,
+utilizando localStorage e sessionStorage.
+
+Nenhuma cobrança ou entrega real é realizada.
+Não utilize informações pessoais ou bancárias reais.
+
+## 🔮 Melhorias futuras
+
+- Desenvolvimento de uma API REST.
+- Integração com banco de dados.
+- Implementação de autenticação real.
+- Gerenciamento de usuários no back-end.
+- Implementação de testes automatizados.
+- Migração para Vite.
+- Modernização das dependências.
+- Integração com serviços de pagamento em ambiente sandbox.
+
+## 👩‍💻 Desenvolvido por
+
+**Thaís Assis Romero**
+
+Desenvolvido como parte do meu processo de aprendizado
+em desenvolvimento de software, aplicando conhecimentos
+de desenvolvimento web e boas práticas de programação.
+
+- [LinkedIn](https://www.linkedin.com/in/thais-romero)
+- [Portfólio](https://interactive-portifolio.vercel.app/)
+
+---
+
+Projeto desenvolvido para fins educacionais e
+demonstração de conhecimentos em desenvolvimento web.
