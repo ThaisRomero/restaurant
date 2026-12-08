@@ -17,95 +17,15 @@ import {
 
 import itens from "../../../../mocks/Products";
 import "./Pedidos.css";
+import {
+  formatCurrency,
+  getOrders,
+  getOrderStatus,
+  getStatusLabel,
+  paymentNames,
+} from "../../../../utils/demoOrders";
 
-const STEP_DURATION = 12000;
 
-const paymentNames = {
-  pix: "Pix",
-  credito: "Cartão de crédito",
-  debito: "Cartão de débito",
-  dinheiro: "Dinheiro",
-};
-
-// Formatação de valores.
-function formatCurrency(value) {
-  return Number(value).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-}
-
-// Recupera os pedidos armazenados.
-function getOrders() {
-  try {
-    const orders = JSON.parse(
-      localStorage.getItem("encanto_orders") || "[]"
-    );
-
-    if (!Array.isArray(orders)) return [];
-
-    return orders.sort(
-      (a, b) =>
-        new Date(b.createdAt) - new Date(a.createdAt)
-    );
-  } catch {
-    return [];
-  }
-}
-
-// Calcula o status atual de cada pedido.
-function getOrderStatus(order, currentTime) {
-  const statuses =
-    order.deliveryType === "retirada"
-      ? ["confirmed", "preparing", "ready", "completed"]
-      : [
-          "confirmed",
-          "preparing",
-          "ready",
-          "delivering",
-          "completed",
-        ];
-
-  const start = new Date(
-    order.trackingStartedAt || order.createdAt
-  ).getTime();
-
-  const elapsed = Number.isFinite(start)
-    ? Math.max(0, currentTime - start)
-    : 0;
-
-  const calculatedStep = Math.floor(
-    elapsed / STEP_DURATION
-  );
-
-  const savedStep = statuses.indexOf(order.orderStatus);
-
-  const currentStep = Math.min(
-    Math.max(calculatedStep, savedStep, 0),
-    statuses.length - 1
-  );
-
-  return statuses[currentStep];
-}
-
-// Traduz os status para exibição.
-function getStatusLabel(status, deliveryType) {
-  const labels = {
-    confirmed: "Pedido confirmado",
-    preparing: "Em preparação",
-    ready:
-      deliveryType === "retirada"
-        ? "Pronto para retirada"
-        : "Pedido pronto",
-    delivering: "Saiu para entrega",
-    completed:
-      deliveryType === "retirada"
-        ? "Retirado"
-        : "Entregue",
-  };
-
-  return labels[status] || "Pedido confirmado";
-}
 
 const Pedidos = ({ count }) => {
   const navigate = useNavigate();

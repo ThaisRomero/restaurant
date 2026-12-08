@@ -24,31 +24,15 @@ import {
 
 import "../Checkout/Checkout.css";
 import "./Acompanhamento.css";
+import {
+  STEP_DURATION,
+  formatCurrency,
+  getOrder,
+  calculateStep,
+  updateOrder,
+  paymentNames,
+} from "../../../utils/demoOrders";
 
-const STEP_DURATION = 12000;
-
-function formatCurrency(value) {
-  return Number(value).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL",
-  });
-}
-
-function getOrders() {
-  try {
-    const orders = JSON.parse(
-      localStorage.getItem("encanto_orders") || "[]"
-    );
-
-    return Array.isArray(orders) ? orders : [];
-  } catch {
-    return [];
-  }
-}
-
-function getOrder(id) {
-  return getOrders().find((order) => order.id === id);
-}
 
 function getSteps(deliveryType) {
   const initialSteps = [
@@ -125,31 +109,6 @@ function getSteps(deliveryType) {
   ];
 }
 
-function calculateStep(order, steps, currentTime) {
-  if (!order) return 0;
-
-  const start = new Date(
-    order.trackingStartedAt || order.createdAt
-  ).getTime();
-
-  if (!Number.isFinite(start)) return 0;
-
-  const elapsed = Math.max(0, currentTime - start);
-
-  const calculated = Math.floor(
-    elapsed / STEP_DURATION
-  );
-
-  const savedStep = steps.findIndex(
-    (step) => step.status === order.orderStatus
-  );
-
-  return Math.min(
-    Math.max(calculated, savedStep, 0),
-    steps.length - 1
-  );
-}
-
 const Acompanhamento = () => {
   const navigate = useNavigate();
   const { id } = useParams();
@@ -164,10 +123,9 @@ const Acompanhamento = () => {
 
   const steps = getSteps(order?.deliveryType);
 
-  const currentStep = calculateStep(
-    order,
-    steps,
-    currentTime
+ const currentStep = calculateStep(
+  order,
+  currentTime
 );
 
   const currentStatus = steps[currentStep];
@@ -180,12 +138,6 @@ const Acompanhamento = () => {
 
   const CurrentIcon = currentStatus.icon;
 
-  const paymentNames = {
-    pix: "Pix",
-    credito: "Cartão de crédito",
-    debito: "Cartão de débito",
-    dinheiro: "Dinheiro",
-  };
 
   // Recupera o pedido caso o ID da rota seja alterado.
   useEffect(() => {
@@ -204,49 +156,32 @@ const Acompanhamento = () => {
   }, [order, isCompleted]);
 
   // Persiste o progresso no histórico de pedidos.
-  useEffect(() => {
-    if (!order) return;
+// Persiste o progresso no histórico de pedidos.
+useEffect(() => {
+  if (!order) return;
 
-    const status = currentStatus.status;
+  const status = currentStatus.status;
 
-    if (order.orderStatus === status) return;
+  if (order.orderStatus === status) return;
 
-    const updatedOrder = {
-      ...order,
-      orderStatus: status,
-      updatedAt: new Date().toISOString(),
-    };
+  const updatedOrder = {
+    ...order,
+    orderStatus: status,
+    updatedAt: new Date().toISOString(),
+  };
 
-    const orders = getOrders().map((item) =>
-      item.id === updatedOrder.id
-        ? updatedOrder
-        : item
-    );
+  updateOrder(updatedOrder);
 
-    localStorage.setItem(
-      "encanto_orders",
-      JSON.stringify(orders)
-    );
+  setOrder(updatedOrder);
 
-    setOrder(updatedOrder);
+}, [order, currentStatus.status]);
 
-  }, [order, currentStatus.status]);
+ function saveOrder(updatedOrder) {
+  updateOrder(updatedOrder);
 
-  function saveOrder(updatedOrder) {
-    const orders = getOrders().map((item) =>
-      item.id === updatedOrder.id
-        ? updatedOrder
-        : item
-    );
-
-    localStorage.setItem(
-      "encanto_orders",
-      JSON.stringify(orders)
-    );
-
-    setOrder(updatedOrder);
-    setCurrentTime(Date.now());
-  }
+  setOrder(updatedOrder);
+  setCurrentTime(Date.now());
+}
 
   // Avança manualmente para o próximo status.
   function nextStatus() {
@@ -711,7 +646,8 @@ const Acompanhamento = () => {
                 <span>Forma de pagamento</span>
 
                 <strong>
-                  {paymentNames[order.paymentMethod]}
+                  {paymentNames[order.paymentMethod] ||
+  "Não informado"}
                 </strong>
 
               </div>
