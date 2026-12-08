@@ -12,7 +12,11 @@ de estados e implementação de regras de negócio no front-end.
 
 ## 🌐 Demonstração online
 
-Em breve, disponível na Vercel.
+[Acesse o Encanto Gastronomia](https://encanto-gastronomia.vercel.app/)
+
+A aplicação está hospedada na Vercel e pode ser
+acessada diretamente pelo navegador, sem necessidade
+de instalação.
 
 ## 📋 Funcionalidades
 
